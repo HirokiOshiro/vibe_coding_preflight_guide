@@ -201,6 +201,9 @@ p + ul, p + ol { margin-top: -8px; }
   gap: 0;
   margin: 24px 0;
 }
+.concept-flow.four {
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+}
 .concept-box {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -232,7 +235,8 @@ p + ul, p + ol { margin-top: -8px; }
 }
 
 @media (max-width: 640px) {
-  .concept-flow {
+  .concept-flow,
+  .concept-flow.four {
     grid-template-columns: 1fr;
     gap: 0;
   }

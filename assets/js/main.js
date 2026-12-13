@@ -59,7 +59,7 @@ function initializeKeywordPromptCopy() {
 
     const copyKeywordPrompt = () => {
       const term = item.childNodes[0].textContent.trim();
-      const prompt = `以下の用語について、バイブコーディング（AIにコードを書かせる開発手法）の文脈で、プログラミング初学者向けに教えてください。\n\n用語：${term}\n\n1. 一言での定義\n2. なぜバイブコーディングで重要か\n3. Webアプリを例にした具体例\n4. 関連概念`;
+      const prompt = `以下の用語について、エージェンティック・コーディング（AIエージェントに計画・実装・テストを任せる開発手法）の文脈で、プログラミング初学者向けに教えてください。\n\n用語：${term}\n\n1. 一言での定義\n2. なぜAIエージェントを使った開発で重要か\n3. Webアプリを例にした具体例\n4. 関連概念`;
       navigator.clipboard.writeText(prompt);
       const original = item.innerHTML;
       item.style.borderColor = 'var(--accent)';
