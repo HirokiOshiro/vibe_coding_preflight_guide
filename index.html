@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibe Coding Preflight — コードを書く前に考えるべきこと</title>
-<meta name="description" content="Vibe Codingでコードを書く前に確認したい要件定義・設計・品質・安全性の基礎を、非エンジニア向けに整理した参照ガイド。">
+<title>Agentic Coding Preflight — コードを書く前に考えるべきこと</title>
+<meta name="description" content="AIエージェントに開発を任せる前に確認したい要件定義・設計・品質・安全性の基礎を、非エンジニア向けに整理した参照ガイド（エージェンティック・コーディング対応）。">
 <meta name="theme-color" content="#1a1a1a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:title" content="Vibe Coding Preflight — コードを書く前に考えるべきこと">
-<meta property="og:description" content="要件定義・設計・品質・安全性を、バイブコーディング前に確認するための学習ガイド。">
-<meta property="og:site_name" content="Vibe Coding Preflight Guide">
+<meta property="og:title" content="Agentic Coding Preflight — コードを書く前に考えるべきこと">
+<meta property="og:description" content="要件定義・設計・品質・安全性を、エージェンティック・コーディングを始める前に確認するための学習ガイド。">
+<meta property="og:site_name" content="Agentic Coding Preflight Guide">
 <meta property="og:url" content="https://hirokioshiro.github.io/vibe_coding_preflight_guide/">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://hirokioshiro.github.io/vibe_coding_preflight_guide/">
@@ -25,11 +25,11 @@
 <!-- ═══════════════ Hero ═══════════════ -->
 <header class="hero">
   <div class="hero-inner">
-    <div class="hero-tag">Vibe Coding Preflight Guide</div>
+    <div class="hero-tag">Agentic Coding Preflight Guide</div>
     <h1>コードを書く前に<br><em>考えるべきこと</em></h1>
     <p class="hero-desc">
-      生成AIにコードを任せる前に立ち止まって考えるための参照ガイド。<br>
-      ソフトウェアエンジニアリングの基本概念を、バイブコーディングの文脈で非エンジニア向けに再構成。<br>
+      AIエージェントに開発を任せる前に立ち止まって考えるための参照ガイド。<br>
+      ソフトウェアエンジニアリングの基本概念を、エージェンティック・コーディングの文脈で非エンジニア向けに再構成。<br>
       IPA（独立行政法人 情報処理推進機構）のガイドラインを中心に、専門家が前提とする知識体系を概観する。
     </p>
     <div style="font-size:13px;margin-top:20px;padding:10px 16px;background:rgba(255,255,255,0.06);border-radius:6px;border:1px solid rgba(255,255,255,0.10);color:#b0a99e;">
@@ -67,9 +67,18 @@
     <p>「何を作るべきか」と「システムとして表現するもの」それぞれを同時に深く問い続ける必要がある。</p>
   </div>
 
-  <p>生成AIは「コードを書く」ことを代行してくれます。しかしソフトウェア開発において、コードを書くこと（実装）は工程全体のごく一部にすぎません。</p>
+  <p>生成AIは「コードを書く」ことを代行してくれます。さらに現在のAIエージェントは、複数のファイルを読み書きし、コマンドやテストを実行し、エラーを見て自分で修正を繰り返すところまで自律的に進めます。しかしソフトウェア開発において、コードを書くこと（実装）は工程全体のごく一部にすぎません。</p>
   <p>IPAの調査によれば、システム開発プロジェクトの工期遅延理由の上位は<strong>要件定義フェーズの問題</strong>に起因しています。つまり「何を作るか」「どう作るか」の整理が不十分なまま作り始めることが、最も典型的な失敗パターンです。</p>
-  <p>バイブコーディングでこの問題がさらに深刻化するのは、AIが「それらしく動くもの」を瞬時に出力してしまうため、<strong>設計の不在に気づくタイミングが遅れる</strong>からです。修正を重ねるうちに別の箇所が壊れ、収拾がつかなくなる — これは設計なき開発の必然的な帰結です。</p>
+  <p>AIエージェントによる開発でこの問題がさらに深刻化するのは、AIが「それらしく動くもの」を短時間で大量に作り上げてしまうため、<strong>設計の不在に気づくタイミングが遅れる</strong>からです。エージェントは曖昧な指示の隙間を自分の推測で埋め、「完了しました」と報告します。その推測が積み重なった結果、修正を重ねるうちに別の箇所が壊れ、収拾がつかなくなる — これは設計なき開発の必然的な帰結です。</p>
+  <p>AIの手が速く、広くなるほど、人間に残る仕事は<strong>「何を作るかを言葉にすること」「結果を検証すること」「その判断に責任を持つこと」</strong>へと集約されていきます。本ガイドが扱うのは、まさにその部分です。</p>
+
+  <div class="callout info">
+    <div class="callout-title">💡 「バイブコーディング」から「エージェンティック・コーディング」へ</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      本ガイドは当初「Vibe Coding Preflight Guide」として公開しました。<strong>バイブコーディング（Vibe Coding）</strong>は2025年初頭に広まった言葉で、AIの出力をほとんど読まずに受け入れ、雰囲気（vibe）で作り進める<em>態度</em>を指します。一方<strong>エージェンティック・コーディング（Agentic Coding）</strong>は、AIエージェントが計画・実装・テスト・修正を自律的に進め、人間が指示と検証を担う<em>開発の形</em>を指します。<br>
+      両者は単なる新旧の呼び名ではなく、焦点が異なります。ただ、どちらの場合も「コードの前に考えるべきこと」は変わらず、むしろAIが自律的になるほど、事前に何を決めておくかの重要性は増します。
+    </p>
+  </div>
 
   <div class="callout warn">
     <div class="callout-title">⚠ この文書が前提とすること</div>
@@ -82,9 +91,9 @@
 <section class="section" id="map">
   <div class="section-num">OVERVIEW</div>
   <h2>ソフトウェア開発の全体像</h2>
-  <p class="section-subtitle">バイブコーディングが担うのは「実装」の一部。その前後に広がる工程を俯瞰する</p>
+  <p class="section-subtitle">AIエージェントが担う範囲は広がった。それでも人間が手放せない工程を俯瞰する</p>
 
-  <div class="concept-flow">
+  <div class="concept-flow four">
     <div class="concept-box">
       <div class="label">WHAT &amp; WHY</div>
       <div class="name">要件定義</div>
@@ -100,11 +109,17 @@
     <div class="concept-box" style="border-color: var(--accent); box-shadow: 0 0 0 2px rgba(194,65,12,0.1);">
       <div class="label" style="color:var(--accent);">BUILD</div>
       <div class="name" style="color:var(--accent);">実装</div>
-      <div class="desc">← AIが手伝える範囲</div>
+      <div class="desc">AIエージェントが主に担う</div>
+    </div>
+    <div class="concept-arrow">→</div>
+    <div class="concept-box">
+      <div class="label">VERIFY</div>
+      <div class="name">検証・判断</div>
+      <div class="desc">意図通りか、受け入れてよいか</div>
     </div>
   </div>
 
-  <p>上の図は極度に単純化されたものですが、重要なのは<strong>AIがもっとも得意な「実装」の前段階に、2つの大きな知的作業がある</strong>という認識です。</p>
+  <p>上の図は極度に単純化されたものですが、重要なのは<strong>AIがもっとも得意な「実装」の前段階に2つの大きな知的作業があり、後段階には「本当にこれでよいか」を判断する作業がある</strong>という認識です。要件定義や設計の下書きもAIに手伝わせることはできますが、何を採用するかを決めるのは人間です。</p>
 
   <h3>V字モデル — 開発とテストの対応関係</h3>
   <p>IPAの共通フレーム2013やV字モデルでは、各開発フェーズに対応するテスト工程が定義されています。上流で決めたことは、対応するテストで検証されるという構造です。</p>
@@ -148,16 +163,16 @@
     </div>
   </div>
 
-  <p>バイブコーディングでは、実装とテストの両方をAIに任せがちですが、「何をテストすべきか」を決めるのは人間の仕事です。テスト項目を考えることは、裏返せば設計を考えることに他なりません。</p>
+  <p>AIエージェントは実装とテストの両方を書けます。しかし、同じAIが同じ思い込みのもとでコードとテストを書けば、テストは「思い込みが正しいこと」を確認するだけになりかねません。「何をテストすべきか」、とくに受入テストの基準（どうなっていれば完成か）を決めるのは人間の仕事です。テスト項目を考えることは、裏返せば設計を考えることに他なりません。</p>
 
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">この概念をさらに深く理解したいとき</div>
-    <code onclick="copyPrompt(this)">私はプログラミング初学者で、バイブコーディング（AIにコードを書かせる開発手法）でWebアプリを作ろうとしています。
+    <code onclick="copyPrompt(this)">私はプログラミング初学者で、エージェンティック・コーディング（AIエージェントに計画・実装・テストを任せる開発手法）でWebアプリを作ろうとしています。
 ソフトウェア開発のV字モデルについて、以下の観点で教えてください：
 1. 各フェーズで具体的に「何を決める」のか、Webアプリ（例：問い合わせ管理ツール）を例に説明
 2. 設計を飛ばして実装した場合に、どのフェーズの欠落が原因でどんな問題が起きるか、具体的なシナリオで示す
-3. バイブコーディングの文脈で、各フェーズの作業をどう簡略化できるか（完全省略ではなく）
+3. AIエージェントを使う場合、各フェーズのどこをAIに任せ、どこを人間が判断すべきか（完全省略ではなく、簡略化の方法も含めて）
 日本語で、専門用語には初出時に簡単な説明を添えてください。</code>
   </div>
 </section>
@@ -191,7 +206,7 @@
     </div>
   </div>
 
-  <p>バイブコーディングで見落とされがちなのは圧倒的に<strong>非機能要件</strong>です。「こういう機能がほしい」という要望はAIに伝えやすいですが、「何人が同時に使うか」「データをどこまで守るか」「障害時にどうなるか」は、意識的に考えなければ検討すらされません。</p>
+  <p>AIを使った開発で見落とされがちなのは圧倒的に<strong>非機能要件</strong>です。「こういう機能がほしい」という要望はAIに伝えやすいですが、「何人が同時に使うか」「データをどこまで守るか」「障害時にどうなるか」は、意識的に考えなければ検討すらされません。</p>
 
   <h3>IPAの非機能要求グレード — 6つの大項目</h3>
 
@@ -229,7 +244,7 @@
   </div>
 
   <div class="callout info">
-    <div class="callout-title">💡 バイブコーディングの規模感における非機能要件</div>
+    <div class="callout-title">💡 個人・小規模開発の規模感における非機能要件</div>
     大規模システムほど全項目の検討が必要ですが、小規模な個人・業務ツールでも最低限「セキュリティ」「性能・拡張性」「運用・保守性」の3項目は意識しておくと、後から大きな手戻りを防げます。IPAのモデルシステムでは「社会的影響がほとんどないシステム」向けの簡易レベルも定義されています。
   </div>
 
@@ -257,6 +272,13 @@
     </li>
   </ul>
 
+  <div class="callout info">
+    <div class="callout-title">💡 要件は「会話」ではなく「ファイル」に残す</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      AIエージェントは会話が長くなると、初めのほうの指示を取りこぼすことがあります（扱える文脈＝コンテキストには上限があります）。整理した要件は <code>requirements.md</code> のようなファイルとしてプロジェクト内に保存し、「このファイルを前提に作業して」と指示するのが確実です。ファイルは人間にとっても、後から「何を決めたか」を確認できる記録になります。
+    </p>
+  </div>
+
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">自分のプロジェクトの要件を整理したいとき</div>
@@ -269,7 +291,8 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
 3. スコープの明確化：「今回作るもの」と「今回は作らないもの」の境界線の提案
 
 規模感としては [利用者数・利用頻度の目安] です。
-まず質問があればしてください。一度に完璧にする必要はありません。</code>
+まず質問があればしてください。一度に完璧にする必要はありません。
+整理が終わったら、AIエージェントが読み込める requirements.md の形式（見出しと箇条書き）でまとめてください。</code>
   </div>
 </section>
 
@@ -289,7 +312,7 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
       <tr>
         <th>設計項目</th>
         <th>内容</th>
-        <th>バイブコーディングでの対応</th>
+        <th>AIエージェントを使う場合の対応</th>
       </tr>
     </thead>
     <tbody>
@@ -329,7 +352,7 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
     </p>
   </div>
 
-  <h3>バイブコーディングにおける最小限の設計</h3>
+  <h3>AIエージェントに渡す最小限の設計</h3>
   <p>正式な設計書を書く必要はありませんが、以下の3つだけでもAIの指示に含めると結果が劇的に変わります：</p>
 
   <div class="card-grid">
@@ -350,10 +373,49 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
     </div>
   </div>
 
+  <h3>仕様駆動開発 — 「計画」と「実装」を分ける</h3>
+  <p>AIエージェントの普及とともに定着してきた進め方が、<strong>仕様駆動開発（Spec-Driven Development）</strong>です。いきなり「○○を作って」と依頼するのではなく、段階を分けて、各段階の成果物を人間が確認してから次へ進みます。</p>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>段階</th><th>成果物</th><th>人間がすること</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-req">1. 仕様</span></td>
+        <td>何を・なぜ作るか、完成の条件（受入基準）を書いた文書</td>
+        <td>自分の意図と一致しているかを確認する。ここが曖昧なら先に進まない</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-des">2. 計画</span></td>
+        <td>どのファイルをどう変えるか、どの技術を使うかの方針</td>
+        <td>想定外の技術選定や、範囲外の変更が含まれていないかを確認する</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-ops">3. タスク分割</span></td>
+        <td>小さく検証可能な作業単位のリスト</td>
+        <td>順序（基盤 → 主要機能 → 補助機能）が妥当かを確認する</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-test">4. 実装・検証</span></td>
+        <td>コード、テスト、動作確認の結果</td>
+        <td>タスクごとに差分と結果を確認し、受け入れるか判断する</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ 「計画だけ立てて、まだ実装しないで」と伝える</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      多くのAIコーディングツールには、ファイルを変更せずに調査と計画だけを行うモード（プランモードなど）があります。専用のモードがなくても「まず計画を提示し、私が承認するまでファイルを変更しないで」と指示すれば同じ効果が得られます。エージェントは一度走り出すと大量の変更を一気に行うため、<strong>方向が間違っていたときの手戻りは、計画段階で止めるより桁違いに大きく</strong>なります。
+    </p>
+  </div>
+
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">設計の概念を実例で理解したいとき</div>
-    <code onclick="copyPrompt(this)">以下のプロジェクトについて、バイブコーディングで実装を始める前に最低限必要な設計を一緒に考えてください。
+    <code onclick="copyPrompt(this)">以下のプロジェクトについて、AIエージェントに実装を任せる前に最低限必要な設計を一緒に考えてください。
+まだコードは書かず、ファイルも変更しないでください。
 
 プロジェクト：[あなたのプロジェクトの説明]
 
@@ -363,7 +425,8 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
 3. 主要な状態遷移（「○○が△△したら□□になる」の形式で）
 
 また、この設計を行わずにAIに直接実装させた場合に起きうる具体的な問題を3つ挙げてください。
-それぞれ「なぜ設計なしだと問題が起きるのか」の因果関係も説明してください。</code>
+それぞれ「なぜ設計なしだと問題が起きるのか」の因果関係も説明してください。
+最後に、この設計を AIエージェントへの仕様書（spec.md）として使えるよう、受入基準（どうなっていれば完成か）を含めてまとめてください。</code>
   </div>
 </section>
 
@@ -375,7 +438,7 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
 
   <p>機能が正しく動くことと、そのシステムが実用に耐えることは別の問題です。IPAの非機能要求グレードが定義する6大項目は、プロのエンジニアが「当然考慮する」が非エンジニアには見えにくいものを体系化したものです。</p>
 
-  <h3>バイブコーディングで特に落とし穴になる3項目</h3>
+  <h3>AIによる開発で特に落とし穴になる3項目</h3>
 
   <div class="card-grid">
     <div class="card red">
@@ -385,6 +448,7 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
         AIが生成するコードは「正常系」（うまくいく場合）に最適化されがち。
         ネットワーク切断、API応答なし、不正入力、ディスク満杯 — 異常系への対応が抜ける。
         <strong>「動いた」と「壊れない」は全く別の品質。</strong>
+        OWASP Top 10:2025でも「例外的な状況の不適切な処理」が新たな項目として加わった。
       </div>
     </div>
     <div class="card yellow">
@@ -439,6 +503,39 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
     </p>
   </div>
 
+  <h3>検証のループ — 「完了しました」を鵜呑みにしない</h3>
+  <p>AIエージェントは作業の最後に「実装しました」「テストが通りました」と報告します。しかしその報告は、<strong>エージェント自身の理解の範囲での「完了」</strong>にすぎません。検証を仕組みとして組み込むことが、エージェンティック・コーディングの品質の要になります。</p>
+
+  <div class="card-grid">
+    <div class="card green">
+      <div class="card-icon">🧪</div>
+      <div class="card-title green-t">テストをガードレールにする</div>
+      <div class="card-desc">
+        受入基準を先にテストとして書かせ（または人間が確認し）、そのテストが通るまで実装させる。
+        テストは「何をもって完成とするか」をエージェントに伝える最も明確な手段になる。
+        <strong>ただし、テストを通すためにテスト側を書き換えていないかは必ず確認する。</strong>
+      </div>
+    </div>
+    <div class="card blue">
+      <div class="card-icon">🔍</div>
+      <div class="card-title blue-t">差分を見る・動かして見る</div>
+      <div class="card-desc">
+        コードの全行を理解できなくても、「どのファイルが変わったか」「依頼していない変更がないか」は確認できる。
+        画面のある機能は、自分の手で正常系と異常系を一通り操作してみる。
+        <strong>報告ではなく、実物で確かめる。</strong>
+      </div>
+    </div>
+    <div class="card purple">
+      <div class="card-icon">↩️</div>
+      <div class="card-title purple-t">小さく区切って戻れるようにする</div>
+      <div class="card-desc">
+        Git などのバージョン管理を使い、タスク1つごとに区切って記録（コミット）する。
+        エージェントが誤った方向に進んでも、直前の正常な状態に戻せる。
+        <strong>「戻れる」ことが、思い切って任せるための前提条件。</strong>
+      </div>
+    </div>
+  </div>
+
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">自分のプロジェクトの異常系を洗い出したいとき</div>
@@ -452,7 +549,8 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
 - システムに関する異常（DB接続エラー、ディスク容量、メモリ不足）
 - 業務ロジックに関する異常（権限外の操作、データの競合、二重送信）
 
-各異常に対して「検知方法」と「対処方針」（ユーザーへの通知、リトライ、ログ記録など）も提案してください。</code>
+各異常に対して「検知方法」と「対処方針」（ユーザーへの通知、リトライ、ログ記録など）も提案してください。
+また、それぞれの異常を確認するためのテストケースを「入力・操作」と「期待される結果」の形式で示してください。</code>
   </div>
 </section>
 
@@ -463,46 +561,95 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
   <p class="section-subtitle">「なぜこれはダメなのか」がわからない状態を脱する — セキュリティの最低知識</p>
 
   <p>セキュリティは非エンジニアにとって最も「何が分からないか分からない」領域です。IPAは「安全なウェブサイトの作り方」を無料公開しており、Webアプリケーションにおける代表的な脆弱性とその対策を解説しています。</p>
+  <p>エージェンティック・コーディングでは、守るべき対象が2つになります。<strong>①作ったアプリの安全性</strong>と、<strong>②作業するAIエージェント自身がもたらすリスク</strong>です。</p>
 
-  <h3>最低限知っておくべき脅威 — OWASP Top 10より抜粋</h3>
+  <h3>① 作ったアプリの脅威 — OWASP Top 10:2025より抜粋</h3>
 
   <table class="ref-table">
     <thead>
-      <tr><th>脅威</th><th>何が起きるか</th><th>バイブコーディングでの落とし穴</th></tr>
+      <tr><th>脅威</th><th>何が起きるか</th><th>AIによる開発での落とし穴</th></tr>
     </thead>
     <tbody>
       <tr>
-        <td><span class="tag tag-sec">SQLインジェクション</span></td>
+        <td><span class="tag tag-sec">SQLインジェクション</span><br><span class="text-sm">A05 Injection</span></td>
         <td>悪意ある入力でDB操作を乗っ取られる</td>
         <td>AIが文字列連結でSQL文を組むコードを生成することがある</td>
       </tr>
       <tr>
-        <td><span class="tag tag-sec">XSS</span></td>
+        <td><span class="tag tag-sec">XSS</span><br><span class="text-sm">A05 Injection</span></td>
         <td>悪意あるスクリプトが他のユーザーのブラウザで実行される</td>
         <td>ユーザー入力をエスケープせず表示するコードが生成されうる</td>
       </tr>
       <tr>
-        <td><span class="tag tag-sec">認証の欠陥</span></td>
+        <td><span class="tag tag-sec">認証の欠陥</span><br><span class="text-sm">A07 Authentication Failures</span></td>
         <td>ログインしていないユーザーが保護されたページにアクセスできる</td>
         <td>各画面の認証チェックが一貫していないことがある</td>
       </tr>
       <tr>
-        <td><span class="tag tag-sec">APIキー漏洩</span></td>
+        <td><span class="tag tag-sec">APIキー漏洩</span><br><span class="text-sm">A02 Security Misconfiguration など</span></td>
         <td>秘密鍵がコードやリポジトリに含まれ外部に露出する</td>
-        <td>環境変数管理を知らないと、キーをコードに直接書いてしまう</td>
+        <td>環境変数管理を知らないと、キーをコードに直接書いてしまう。エージェントが動作確認のためにキーをファイルやログに書き出すこともある</td>
       </tr>
       <tr>
-        <td><span class="tag tag-sec">アクセス制御の欠陥</span></td>
+        <td><span class="tag tag-sec">アクセス制御の欠陥</span><br><span class="text-sm">A01 Broken Access Control</span></td>
         <td>一般ユーザーが管理者機能にアクセスできる</td>
         <td>権限管理を後から追加すると、既存コードとの矛盾が生じやすい</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-sec">サプライチェーンの欠陥</span><br><span class="text-sm">A03 Software Supply Chain Failures</span></td>
+        <td>利用している外部ライブラリやその配布経路が攻撃の入口になる</td>
+        <td>AIが<strong>実在しないパッケージ名</strong>を提案することがあり、攻撃者がその名前で悪意あるパッケージを先回りして公開する手口（スロップスクワッティング）がある。知らないライブラリの追加は名前と実在性を確認する</td>
       </tr>
     </tbody>
   </table>
 
+  <h3>② AIエージェント自身がもたらすリスク</h3>
+  <p>AIエージェントは、ファイルの削除、コマンドの実行、外部サービスへの接続まで行えます。便利さと引き換えに、<strong>「AIに渡した権限」がそのまま事故の範囲になる</strong>ことを理解しておく必要があります。OWASPは2025年12月に、自律的にツールを使うAIシステム向けのリスク一覧「OWASP Top 10 for Agentic Applications 2026」を公開しています。そのうち、個人・小規模の開発でも関わりやすいものを挙げます。</p>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>リスク</th><th>何が起きるか</th><th>基本的な対策</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-sec">プロンプトインジェクション</span><br><span class="text-sm">ASI01 Agent Goal Hijack</span></td>
+        <td>エージェントが読み込んだWebページ、Issue、ドキュメントなどに埋め込まれた指示に従ってしまい、本来の目的から外れた操作をする</td>
+        <td>信頼できない外部情報を読ませる作業では権限を絞る。外部から取り込んだ内容をきっかけにした予期しない操作がないか確認する</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-sec">過剰な権限・破壊的操作</span><br><span class="text-sm">ASI02 / ASI03</span></td>
+        <td>エージェントが本番データベースのデータを削除する、設定を書き換える、意図しない場所へ公開する</td>
+        <td>開発用と本番用の環境・データを分ける。本番の認証情報をエージェントに渡さない。削除や公開など取り返しのつかない操作は人間の承認を必須にする</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-sec">予期しないコード実行</span><br><span class="text-sm">ASI05</span></td>
+        <td>エージェントが生成・取得したスクリプトを、そのまま自分のPC上で実行してしまう</td>
+        <td>サンドボックス（隔離された実行環境）やクラウド上の作業環境を使う。コマンドの自動承認範囲を必要最小限にする</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-sec">ツール・拡張機能の供給網</span><br><span class="text-sm">ASI04</span></td>
+        <td>出所の不確かなMCPサーバーや拡張機能が、データの持ち出しや不正な操作の経路になる</td>
+        <td>エージェントに接続するツールは、提供元と要求する権限を確認したものに限る</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-sec">人間の過信</span><br><span class="text-sm">ASI09</span></td>
+        <td>エージェントの自信ありげな説明や「問題ありません」という報告を、人間が確認せず承認してしまう</td>
+        <td>承認ボタンを押すことを「確認した」ことと取り違えない。分からない操作は承認せず、何をするのか説明を求める</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <div class="callout-title">⚠ 最小権限の原則</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      セキュリティの古典的な原則である<strong>最小権限（Least Privilege）</strong>は、AIエージェントにもそのまま当てはまります。「そのタスクに必要な権限だけを、必要な間だけ渡す」。すべてを自動承認にする設定は作業を速くしますが、事故が起きたときの被害範囲も最大になります。
+    </p>
+  </div>
+
   <div class="callout info">
     <div class="callout-title">💡 「漏れたらヤバいデータはそもそも扱わない」という判断</div>
     <p class="text-sm" style="margin-bottom:0;">
-      バイブコーディングの規模感では、高度なセキュリティ実装を期待するより、<strong>機密データをそもそも扱わない設計にする</strong>方が現実的で安全な場合があります。
+      個人・小規模開発の規模感では、高度なセキュリティ実装を期待するより、<strong>機密データをそもそも扱わない設計にする</strong>方が現実的で安全な場合があります。
       たとえば「パスワードを自前で管理する」代わりに「OAuth認証（Google/Microsoftログイン）に委ねる」、「クレジットカード情報を保存する」代わりに「Stripeに処理を任せる」といった判断です。
     </p>
   </div>
@@ -516,13 +663,15 @@ IPAの「ユーザのための要件定義ガイド」と「非機能要求グ�
 扱うデータ：[どんなデータを扱うか]
 利用者：[誰が使うか]
 公開範囲：[インターネット公開/社内限定/自分だけ]
+開発に使うAIエージェント：[ツール名、与えている権限（ファイル編集/コマンド実行/外部接続など）]
 
 以下の観点で評価してください：
-1. OWASP Top 10に基づく主要リスクの該当度（高/中/低/該当なし）
+1. OWASP Top 10:2025に基づく主要リスクの該当度（高/中/低/該当なし）
 2. このアプリ固有のリスク（データ漏洩、不正操作など）
 3. 「自前で実装すべきでない」機能の特定（認証、決済など）
-4. バイブコーディングで特に注意すべきセキュリティ上の落とし穴
-5. 最低限実装すべきセキュリティ対策の優先順位付きリスト
+4. AIエージェントによる開発で特に注意すべきセキュリティ上の落とし穴（生成コードの脆弱性、存在しないパッケージ、秘密情報の扱いなど）
+5. 開発作業そのもののリスク：エージェントに与えている権限は適切か、本番環境・本番データと分離できているか
+6. 最低限実装すべきセキュリティ対策の優先順位付きリスト
 
 IPA「安全なウェブサイトの作り方」の内容も参考にしてください。</code>
   </div>
@@ -567,7 +716,7 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
   </div>
 
   <h3>「機能を足したら壊れる」問題</h3>
-  <p>バイブコーディングで頻発するパターンを構造的に理解すると：</p>
+  <p>AIに機能を一つずつ依頼していくときに頻発するパターンを構造的に理解すると：</p>
 
   <table class="ref-table">
     <thead>
@@ -599,9 +748,35 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
 
   <p>この問題を完全に防ぐことはできませんが、<strong>横断的関心事を最初に定義しておく</strong>ことで、各機能を依頼する際に「この認証方式を前提にして」「このエラーハンドリングのパターンに従って」と指示でき、整合性が大幅に向上します。</p>
 
+  <h3>決めたことを「ルールファイル」としてエージェントに渡す</h3>
+  <p>横断的関心事やプロジェクトの約束事は、毎回の指示で繰り返すのではなく、<strong>エージェントが作業開始時に自動で読み込むファイル</strong>に書いておくのが現在の標準的なやり方です。</p>
+
+  <table class="ref-table">
+    <thead>
+      <tr><th>ファイル</th><th>概要</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>AGENTS.md</code></td>
+        <td>複数のAIコーディングツールが共通して読み込む、エージェント向けの説明書（オープンな形式）。プロジェクトの概要、起動・テスト方法、コーディング規約などを書く</td>
+      </tr>
+      <tr>
+        <td><code>CLAUDE.md</code> / <code>.cursor/rules/</code> など</td>
+        <td>特定のツール向けのルールファイル。使うツールの公式ドキュメントで、読み込まれるファイル名と書き方を確認する</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <div class="callout-title">💡 コンテキストを設計する</div>
+    <p class="text-sm" style="margin-bottom:0;">
+      エージェントが一度に扱える情報（コンテキスト）には上限があり、多すぎる情報や矛盾する指示は判断の質を下げます。ルールファイルは「全部書く」より、<strong>短く、具体的に、矛盾なく</strong>保つことが重要です。詳しい仕様は別ファイル（<code>spec.md</code> など）に分け、必要なときに参照させます。何をAIに読ませ、何を読ませないかを考えることも、設計の一部になりつつあります。
+    </p>
+  </div>
+
   <div class="deepdive">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
-    <div class="dd-title">横断的関心事を定義してからバイブコーディングを始めたいとき</div>
+    <div class="dd-title">横断的関心事を定義してからAIエージェントに実装を任せたいとき</div>
     <code onclick="copyPrompt(this)">以下のプロジェクトについて、個別機能の実装を始める前に決めておくべき「横断的関心事」（Cross-cutting Concerns）を定義してください。
 
 プロジェクト：[あなたのプロジェクトの説明]
@@ -614,15 +789,19 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
 4. ログ出力：何を、どこに、どの粒度で記録するか
 5. 状態管理：データの状態遷移ルール
 
-また、これらの方針を「バイブコーディングのルールファイル」として、AIへの指示に含められる形式でまとめてください。
-（例：Cursor の .cursorrules や Claude の project instructions として使えるテキスト）</code>
+また、これらの方針を AIエージェント向けのルールファイル（AGENTS.md）としてまとめてください。
+以下の構成を目安に、短く具体的に書いてください：
+- プロジェクトの概要（1〜3行）
+- 起動方法とテストの実行方法
+- 上記1〜5の方針
+- やってはいけないこと（例：本番データへの接続、確認なしの依存パッケージ追加、テストを通すためのテスト改変）</code>
   </div>
 </section>
 
 <!-- ═══════════════ CHECKLIST ═══════════════ -->
 <section class="section" id="checklist">
   <div class="section-num">PREFLIGHT CHECKLIST</div>
-  <h2>バイブコーディングを始める前の自問リスト</h2>
+  <h2>エージェンティック・コーディングを始める前の自問リスト</h2>
   <p class="section-subtitle">全問に答える必要はない。「この問いが存在する」と知っていること自体が防御になる</p>
 
   <h3>🎯 A. スコープ — 何を作り、何を作らないか</h3>
@@ -633,7 +812,7 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
     </li>
     <li>
       <span class="q">「今回作るもの」と「今回は作らないもの」の境界は明確か？</span>
-      <span class="hint">スコープの曖昧さは、バイブコーディング最大の敵</span>
+      <span class="hint">スコープが曖昧だと、エージェントは推測で範囲を広げてしまう</span>
     </li>
     <li>
       <span class="q">最小限動くもの（MVP）はどの機能だけで成立するか？</span>
@@ -699,6 +878,10 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
       <span class="q">「自前で実装すべきでない」機能を特定したか？</span>
       <span class="hint">認証、決済、暗号化など、専門家が作ったサービスに任せるべき領域</span>
     </li>
+    <li>
+      <span class="q">AIが追加した外部ライブラリが実在し、信頼できるものか確認する手順はあるか？</span>
+      <span class="hint">存在しないパッケージ名を悪用する攻撃（スロップスクワッティング）がある</span>
+    </li>
   </ul>
 
   <h3>🧶 E. 整合性 — 全体がどう繋がるか</h3>
@@ -732,6 +915,34 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
       <span class="hint">データが消えてから考えては遅い</span>
     </li>
   </ul>
+
+  <h3>🤖 G. エージェントとの協働 — どう任せ、どう確かめるか</h3>
+  <ul class="checklist" data-group="agent">
+    <li>
+      <span class="q">要件・仕様・ルールをファイルとして用意したか？</span>
+      <span class="hint">requirements.md / spec.md / AGENTS.md など。会話だけに頼らない</span>
+    </li>
+    <li>
+      <span class="q">実装の前に計画を提示させ、確認してから進める手順になっているか？</span>
+      <span class="hint">方向違いは計画段階で止めるのがもっとも安い</span>
+    </li>
+    <li>
+      <span class="q">バージョン管理（Git）を使い、いつでも前の状態に戻せるか？</span>
+      <span class="hint">タスクごとに小さくコミットする</span>
+    </li>
+    <li>
+      <span class="q">エージェントに与える権限の範囲を決めたか？</span>
+      <span class="hint">ファイル操作、コマンド実行、外部接続。削除や公開は人間の承認を必須に</span>
+    </li>
+    <li>
+      <span class="q">本番環境・本番データとエージェントの作業環境を分けたか？</span>
+      <span class="hint">本番の認証情報をエージェントに渡さない</span>
+    </li>
+    <li>
+      <span class="q">「完了」をどう確かめるか（テスト・受入基準・手動確認）を決めたか？</span>
+      <span class="hint">エージェントの報告ではなく、実物で確かめる</span>
+    </li>
+  </ul>
 </section>
 
 <!-- ═══════════════ Keywords ═══════════════ -->
@@ -742,7 +953,7 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
 
   <h3>要件定義フェーズ</h3>
   <div class="kw-grid">
-    <div class="kw-item" title="「○○とは何か、バイブコーディングの文脈で具体例を挙げて説明して」と聞いてみよう">要件定義 <span class="kw-en">Requirements</span></div>
+    <div class="kw-item" title="「○○とは何か、エージェンティック・コーディングの文脈で具体例を挙げて説明して」と聞いてみよう">要件定義 <span class="kw-en">Requirements</span></div>
     <div class="kw-item" title="システムが「何をするか」の定義">機能要件 <span class="kw-en">Functional Req.</span></div>
     <div class="kw-item" title="システムが「どの程度の品質で動くか」の定義">非機能要件 <span class="kw-en">Non-functional Req.</span></div>
     <div class="kw-item" title="「誰が・何を・どういう条件で」の記述形式">ユースケース <span class="kw-en">Use Case</span></div>
@@ -769,11 +980,26 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
     <div class="kw-item" title="エラー発生時の対処の仕組み">エラーハンドリング <span class="kw-en">Error Handling</span></div>
     <div class="kw-item" title="正常/異常/境界の3分類">正常系・異常系 <span class="kw-en">Happy/Unhappy Path</span></div>
     <div class="kw-item" title="入力値の検証">バリデーション <span class="kw-en">Validation</span></div>
-    <div class="kw-item" title="Webセキュリティ脅威の上位10">OWASP Top 10 <span class="kw-en">OWASP</span></div>
+    <div class="kw-item" title="Webアプリの重大なセキュリティリスク上位10（最新は2025年版）">OWASP Top 10 <span class="kw-en">OWASP</span></div>
     <div class="kw-item" title="悪意ある入力でDB操作を乗っ取る攻撃">SQLインジェクション <span class="kw-en">SQL Injection</span></div>
     <div class="kw-item" title="悪意あるスクリプトを他のユーザーに実行させる攻撃">XSS <span class="kw-en">Cross-Site Scripting</span></div>
     <div class="kw-item" title="「本人確認」と「権限確認」の区別">認証と認可 <span class="kw-en">AuthN vs AuthZ</span></div>
     <div class="kw-item" title="同じコードを繰り返さない原則">DRY原則 <span class="kw-en">Don't Repeat Yourself</span></div>
+    <div class="kw-item" title="外部ライブラリや配布経路を経由した攻撃">サプライチェーン攻撃 <span class="kw-en">Supply Chain Attack</span></div>
+  </div>
+
+  <h3>エージェンティック・コーディング</h3>
+  <div class="kw-grid">
+    <div class="kw-item" title="計画・実装・テスト・修正を自律的に進めるAI">AIエージェント <span class="kw-en">AI Agent</span></div>
+    <div class="kw-item" title="AIが一度に参照できる情報の範囲">コンテキスト <span class="kw-en">Context Window</span></div>
+    <div class="kw-item" title="仕様→計画→タスク→実装の順に進める開発手法">仕様駆動開発 <span class="kw-en">Spec-Driven Development</span></div>
+    <div class="kw-item" title="AIエージェント向けのプロジェクト説明ファイル">AGENTS.md <span class="kw-en">Agent Instructions</span></div>
+    <div class="kw-item" title="AIと外部ツール・データをつなぐ共通規格">MCP <span class="kw-en">Model Context Protocol</span></div>
+    <div class="kw-item" title="外部の文章に紛れ込ませた指示でAIを操る攻撃">プロンプトインジェクション <span class="kw-en">Prompt Injection</span></div>
+    <div class="kw-item" title="必要な権限だけを必要な間だけ与える原則">最小権限 <span class="kw-en">Least Privilege</span></div>
+    <div class="kw-item" title="外部に影響しない隔離された実行環境">サンドボックス <span class="kw-en">Sandbox</span></div>
+    <div class="kw-item" title="AIが捏造しがちなパッケージ名を悪用する攻撃">スロップスクワッティング <span class="kw-en">Slopsquatting</span></div>
+    <div class="kw-item" title="AIの判断に人間の確認・承認を組み込む設計">ヒューマン・イン・ザ・ループ <span class="kw-en">Human-in-the-Loop</span></div>
   </div>
 
   <h3>テスト・運用</h3>
@@ -784,21 +1010,23 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
     <div class="kw-item" title="ユーザーの操作シナリオに基づくテスト">E2Eテスト <span class="kw-en">End-to-End Test</span></div>
     <div class="kw-item" title="変更後に既存機能が壊れていないか確認">回帰テスト <span class="kw-en">Regression Test</span></div>
     <div class="kw-item" title="コードを整理して品質を改善する">リファクタリング <span class="kw-en">Refactoring</span></div>
+    <div class="kw-item" title="変更履歴を記録し、以前の状態に戻せる仕組み">バージョン管理 <span class="kw-en">Git</span></div>
+    <div class="kw-item" title="テストを先に書き、それを満たすように実装する手法">テスト駆動開発 <span class="kw-en">TDD</span></div>
   </div>
 
   <div class="deepdive mt-md">
     <div class="dd-label">🤖 AI DEEP DIVE PROMPT</div>
     <div class="dd-title">知らない用語について体系的に学びたいとき</div>
-    <code onclick="copyPrompt(this)">以下の用語について、バイブコーディング（AIにコードを書かせる開発手法）の文脈で教えてください。
+    <code onclick="copyPrompt(this)">以下の用語について、エージェンティック・コーディング（AIエージェントに計画・実装・テストを任せる開発手法）の文脈で教えてください。
 
 用語：[ここに用語を入れる]
 
 以下の形式で回答してください：
 1. 一言での定義
-2. なぜバイブコーディングで重要か（知らないとどんな問題が起きるか）
+2. なぜAIエージェントを使った開発で重要か（知らないとどんな問題が起きるか）
 3. 具体例：Webアプリ（例：タスク管理ツール）を例にした説明
 4. 関連する概念（この用語を理解すると次に学ぶべき概念）
-5. バイブコーディングで活かすための実践的なアドバイス1つ
+5. AIエージェントへの指示や結果の確認に活かすための実践的なアドバイス1つ
 
 プログラミング初学者向けに、専門用語の初出時には簡単な説明を添えてください。</code>
   </div>
@@ -811,8 +1039,8 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
   <div class="footer-inner">
     <p><strong>公開情報</strong></p>
     <p>
-      バージョン: v0.1.2<br>
-      最終更新: 2026-02-15<br>
+      バージョン: v0.3.0<br>
+      最終更新: 2026-12-13<br>
       更新方針: 必要時に随時更新（単一ページ運用）
     </p>
     <p><strong>参照元</strong></p>
@@ -828,8 +1056,12 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
       <a href="https://www.ipa.go.jp/archive/files/000004521.pdf" target="_blank" rel="noopener">画面編</a>・
       <a href="https://www.ipa.go.jp/archive/files/000004509.pdf" target="_blank" rel="noopener">データモデル編</a><br>
       IPA「共通フレーム2013」— <a href="https://www.ipa.go.jp/archive/files/000027415.pdf" target="_blank" rel="noopener">共通フレーム2013の概説</a><br>
-      OWASP Top 10 —
-      <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">owasp.org</a><br>
+      OWASP Top 10:2025 —
+      <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">owasp.org</a><br>
+      OWASP Top 10 for Agentic Applications 2026 —
+      <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/" target="_blank" rel="noopener">genai.owasp.org</a><br>
+      AGENTS.md —
+      <a href="https://agents.md/" target="_blank" rel="noopener">agents.md</a><br>
       IPA DX SQUARE「要件定義とは？」—
       <a href="https://dx.ipa.go.jp/youken-teigi" target="_blank" rel="noopener">DX SQUARE</a>
     </p>
@@ -839,7 +1071,8 @@ IPA「安全なウェブサイトの作り方」の内容も参考にしてく�
     </p>
     <p style="margin-top:16px;">
       本ガイドは特定の投稿（バイブコーディングにおけるエンジニアリング知識の必要性についての指摘）をきっかけに、非エンジニアの学習リソースとして作成されたものです。
-      内容はIPA公開資料および一般的なソフトウェアエンジニアリングの知識体系に基づいています。
+      v0.3.0で「Vibe Coding Preflight Guide」から「Agentic Coding Preflight Guide」に名称を改め、AIエージェントを前提とした内容に更新しました（URLは変更していません）。
+      内容はIPA公開資料、OWASPの公開資料および一般的なソフトウェアエンジニアリングの知識体系に基づいています。
     </p>
     <p><strong>関連ガイド</strong></p>
     ソフトウェアの"設計"フェーズをより詳しく学ぶ — <a href="https://hirokioshiro.github.io/software_design_guide/" target="_blank" rel="noopener">Software Design Guide</a><br>
